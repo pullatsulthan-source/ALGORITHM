@@ -24,7 +24,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: algorithm-db-ci-\${{ github.event.pull_request.number || github.ref }}
+  group: algorithm-db-ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -77,18 +77,18 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           files=(supabase/migrations/*.sql)
-          if [ "\${#files[@]}" -eq 0 ]; then
+          if [ "${#files[@]}" -eq 0 ]; then
             echo "No Supabase migrations found."
             exit 1
           fi
-          for file in "\${files[@]}"; do
+          for file in "${files[@]}"; do
             name="$(basename "$file")"
             if [[ ! "$name" =~ ^[0-9]{14}_[a-z0-9_]+\.sql$ ]]; then
               echo "Invalid Supabase migration filename: $name"
               exit 1
             fi
           done
-          printf 'Supabase migration naming check passed (%s SQL files found).\n' "\${#files[@]}"
+          printf 'Supabase migration naming check passed (%s SQL files found).\n' "${#files[@]}"
 
   postgres-migration-check:
     name: PostgreSQL migration smoke test
@@ -120,7 +120,7 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           files=(supabase/migrations/*.sql)
-          if [ "\${#files[@]}" -eq 0 ]; then
+          if [ "${#files[@]}" -eq 0 ]; then
             echo "No Supabase migrations found; refusing to report a passing database test."
             exit 1
           fi
@@ -142,9 +142,9 @@ jobs:
           SQL
 
           previous=""
-          for file in "\${files[@]}"; do
+          for file in "${files[@]}"; do
             name="$(basename "$file")"
-            version="\${name%%_*}"
+            version="${name%%_*}"
             if [ -n "$previous" ] && [[ "$version" == "$previous" ]]; then
               echo "Duplicate migration version: $version"
               exit 1
