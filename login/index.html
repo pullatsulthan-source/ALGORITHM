@@ -63,7 +63,7 @@
       const { error } = await supabase.auth.signInWithOtp({
         email,
         options: {
-          emailRedirectTo: window.location.origin,
+          emailRedirectTo: 'https://algorithm-login.vercel.app',
           shouldCreateUser: false
         }
       });
