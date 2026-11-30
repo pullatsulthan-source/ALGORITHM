@@ -8,13 +8,17 @@ on:
       - "docs/**"
       - "chore/**"
       - "automation/**"
+      - "fix/**"
+      - "feature/**"
     paths:
       - "docs/**"
+      - "supabase/migrations/**"
       - ".github/workflows/**"
   pull_request:
     branches: [main]
     paths:
       - "docs/**"
+      - "supabase/migrations/**"
       - ".github/workflows/**"
   workflow_dispatch:
 
@@ -106,19 +110,34 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Apply ordered SQL migrations to ephemeral PostgreSQL
+      - name: Apply ordered Supabase SQL migrations to ephemeral PostgreSQL
         shell: bash
         env:
           PGPASSWORD: algorithm_ci_only
         run: |
           set -euo pipefail
           shopt -s nullglob
-          files=(docs/database/migrations/*.sql)
+          files=(supabase/migrations/*.sql)
           if [ "${#files[@]}" -eq 0 ]; then
-            echo "No executable SQL migrations are present yet; database smoke test is intentionally skipped."
-            echo "This is not evidence of a deployed or tested production database."
-            exit 0
+            echo "No Supabase migrations found; refusing to report a passing database test."
+            exit 1
           fi
+
+          # Minimal Supabase Auth compatibility objects for isolated PostgreSQL CI.
+          psql "host=127.0.0.1 port=5432 dbname=algorithm_ci user=algorithm_ci sslmode=disable" \\
+            -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE EXTENSION IF NOT EXISTS pgcrypto;
+          DO $ BEGIN
+            CREATE ROLE anon NOLOGIN;
+          EXCEPTION WHEN duplicate_object THEN NULL; END $;
+          DO $ BEGIN
+            CREATE ROLE authenticated NOLOGIN;
+          EXCEPTION WHEN duplicate_object THEN NULL; END $;
+          CREATE SCHEMA IF NOT EXISTS auth;
+          CREATE TABLE IF NOT EXISTS auth.users (id uuid PRIMARY KEY);
+          CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid
+            LANGUAGE sql STABLE AS $ SELECT NULL::uuid $;
+          SQL
 
           previous=""
           for file in "${files[@]}"; do
