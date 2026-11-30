@@ -10,11 +10,13 @@ on:
       - "automation/**"
     paths:
       - "docs/**"
+      - "supabase/migrations/**"
       - ".github/workflows/**"
   pull_request:
     branches: [main]
     paths:
       - "docs/**"
+      - "supabase/migrations/**"
       - ".github/workflows/**"
   workflow_dispatch:
 
@@ -69,20 +71,24 @@ jobs:
           grep -q "registration_master" docs/database/DB01-DB33_CATALOGUE.md
           echo "Canonical architecture documents are present."
 
-      - name: Validate migration file naming
+      - name: Validate Supabase migration file naming
         shell: bash
         run: |
           set -euo pipefail
           shopt -s nullglob
-          files=(docs/database/migrations/*.sql)
+          files=(supabase/migrations/*.sql)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No Supabase migrations found."
+            exit 1
+          fi
           for file in "${files[@]}"; do
             name="$(basename "$file")"
-            if [[ ! "$name" =~ ^[0-9]{3}_[a-z0-9_]+\.sql$ ]]; then
-              echo "Invalid migration filename: $name"
+            if [[ ! "$name" =~ ^[0-9]{14}_[a-z0-9_]+\.sql$ ]]; then
+              echo "Invalid Supabase migration filename: $name"
               exit 1
             fi
           done
-          printf 'Migration naming check passed (%s SQL files found).\n' "${#files[@]}"
+          printf 'Supabase migration naming check passed (%s SQL files found).\n' "${#files[@]}"
 
   postgres-migration-check:
     name: PostgreSQL migration smoke test
@@ -106,19 +112,34 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Apply ordered SQL migrations to ephemeral PostgreSQL
+      - name: Apply ordered Supabase SQL migrations to ephemeral PostgreSQL
         shell: bash
         env:
           PGPASSWORD: algorithm_ci_only
         run: |
           set -euo pipefail
           shopt -s nullglob
-          files=(docs/database/migrations/*.sql)
+          files=(supabase/migrations/*.sql)
           if [ "${#files[@]}" -eq 0 ]; then
-            echo "No executable SQL migrations are present yet; database smoke test is intentionally skipped."
-            echo "This is not evidence of a deployed or tested production database."
-            exit 0
+            echo "No Supabase migrations found; refusing to report a passing database test."
+            exit 1
           fi
+
+          # Minimal Supabase Auth compatibility objects for isolated PostgreSQL CI.
+          psql "host=127.0.0.1 port=5432 dbname=algorithm_ci user=algorithm_ci sslmode=disable" \
+            -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE EXTENSION IF NOT EXISTS pgcrypto;
+          DO $ci$ BEGIN
+            CREATE ROLE anon NOLOGIN;
+          EXCEPTION WHEN duplicate_object THEN NULL; END $ci$;
+          DO $ci$ BEGIN
+            CREATE ROLE authenticated NOLOGIN;
+          EXCEPTION WHEN duplicate_object THEN NULL; END $ci$;
+          CREATE SCHEMA IF NOT EXISTS auth;
+          CREATE TABLE IF NOT EXISTS auth.users (id uuid PRIMARY KEY);
+          CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid
+            LANGUAGE sql STABLE AS $ci$ SELECT NULL::uuid $ci$;
+          SQL
 
           previous=""
           for file in "${files[@]}"; do
