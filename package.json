@@ -1,0 +1,13 @@
+{
+  "name": "algorithm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static site for ALGORITHM. The dev script is a local preview server only; production is served by Vercel as static files.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
