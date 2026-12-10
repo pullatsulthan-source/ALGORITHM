@@ -1,0 +1,14 @@
+﻿Role,Tenant scope,Customer/profile,Sensitive finance/docs,Workflows,Admin/config,Status/constraint
+Super Admin,Assigned tenants only unless break-glass approved,Read/write with support reason,"Just-in-time, audited, purpose-bound",Cross-tenant support under audited elevation,Platform configuration,Proposed; break-glass policy and owner unresolved
+Internal Admin,One assigned tenant,Read/write for operations,Need-to-know; sensitive fields separately granted,Assign/reassign/manage,Tenant staff and settings,Proposed; MFA and elevated action review
+Office Staff,One assigned tenant and department,Create/update intake; no silent merge/delete,Masked by default; request scoped access,Assigned work items,None,Proposed
+Department Staff,Assigned department and records,Minimum fields needed for case,Only records needed for assigned task,Update assigned department tasks,Department configuration only if granted,Proposed
+Finance Staff,Assigned tenant/cases,Profile read as needed,Read/write finance snapshots and documents,Finance cases,No platform admin,Proposed; enhanced audit
+Customer,Own verified profile/business/project,Own records only,Own submitted documents/approved reports,Own application status and requests,Self-service profile only,Phase 2; not implemented
+Consultant,Explicit assignment and time bound,Minimum assigned profile,Only documents explicitly shared,Assigned tasks only,None,Phase 2; not implemented
+Agency,Explicit tenant/assignment scope,Minimum assigned lead/case fields,No finance/doc access unless item-specific grant,Assigned referral/service tasks,None,Phase 2; not implemented
+Registration Partner,Explicit registration case,Minimum identity/activity/location fields,Registration documents only,Assigned registration workflow,None,Phase 2; not implemented
+DSA,Explicit application/referral,Minimum approved application fields,No bank statement/bureau access by default,Assigned referral status only,None,Phase 2; institution policy required
+Supplier,Own catalogue and assigned quotation/order,No customer profile by default,Only own quotes/order docs,Own quote/order tasks,Own catalogue only,Phase 2; not implemented
+Bank Manager,Specific application shared by customer and authorised institution,Application-specific minimum,No broad tenant browsing; explicit consent,Institution response only,None,Phase 3; no integration or portal
+Institutional Partner,Explicit programme and field scope,Aggregated or case-specific authorised data,No raw financial data absent authority/consent,Defined programme tasks,None,Phase 3; contract and legal approval required

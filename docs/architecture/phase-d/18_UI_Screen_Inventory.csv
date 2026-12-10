@@ -1,0 +1,21 @@
+﻿Screen ID,Module,Screen,Phase,Primary role,Data/action,Sensitive controls,Status
+UI-PLAT-001,Platform Management,Secure operator sign-in,1,Staff,Request OTP; initial operator activation,Allow-list enforced server side; no public registration,Implemented; activation not confirmed
+UI-PLAT-002,Platform Management,Workspace home/dashboard,1,Internal Admin,"Assigned workload, overdue cases, summary metrics",Tenant/department-scoped aggregates,Not started
+UI-CORE-001,Central Customer Intelligence,Customer search and duplicate review,1,Office Staff,Search/create; resolve possible duplicate,Masked sensitive identifiers; no silent merge,Not started
+UI-CORE-002,Central Customer Intelligence,Customer profile and timeline,1,Office Staff,"Contact, addresses, consent, history",Field-level permissions; audit edits and views,Not started
+UI-BI-001,Business Intelligence,Business profile and ownership,1,Office Staff,"Legal form, owners, industry, registrations",Ownership and tax/financial fields restricted,Not started
+UI-FIN-001,Financial & Credit,Financial snapshot and obligations,1,Finance Staff,"Income, liabilities, facilities, source dates",Enhanced access; provenance; no unsupported score,Not started
+UI-FIN-002,Financial & Credit,Statement intake and review,1,Finance Staff,"Upload, extraction, correct/approve","Private upload, redacted previews, access audit",Not started
+UI-PROJ-001,Project Management,Project workspace and assumptions,1,Consultant,"Scope, cost lines, schedule, actual/projection tags",Version every assumption and output,Not started
+UI-PROJ-002,Project Management,DPR and financial projection review,1,Finance Staff,"Review P&L, balance sheet, cashflow, DSCR, exports","Show formulas, source and projected-data watermark",Not started
+UI-SCH-001,Scheme Intelligence,Scheme source/version editor,1,Scheme Reviewer,"Capture source, version, rules, citations",Only approved reviewers publish; immutable version history,Not started
+UI-SCH-002,Scheme Intelligence,Scheme match explanation,1,Finance Staff,Eligible/ineligible/unknown facts and sources,Never guarantee benefit or sanction,Not started
+UI-BANK-001,Banking & Finance Network,Bank product comparison,1,Finance Staff,Compare sourced terms as-of date,No unsupported recommendation or approval claim,Not started
+UI-COMP-001,Registration & Compliance,Compliance checklist,1,Department Staff,"Rules, documents, assignment and status",Source/version visible; scoped file access,Not started
+UI-DOC-001,Document & Report Market,Private document vault,1,Office Staff,"Upload, classify, version, review, download",Private objects; expiring scoped links; audit download,Not started
+UI-WF-001,Workflow & Operations,Work queue and case detail,1,Office Staff,"Assign, transition, tasks, follow-up, escalation",Transition authorization; avoid sensitive data in notes,Not started
+UI-QUOTE-001,Product & Quotation Market,Quotation comparison,1,Consultant,Compare normalized line items and flag anomalies,Human verification; no fraud labels,Not started
+UI-REV-001,Accounts & Revenue,"Fees, invoices and settlement review",1,Internal Admin,Record approved fees and payments,Role separation; policy/tax review; audit trail,Not started
+UI-PART-001,Partner Ecosystem,Scoped partner assignment,2,Internal Admin,Assign service and grant minimum record access,Time-bound scope; revoke and audit,Not started
+UI-CUST-001,Central Customer Intelligence,Customer portal,2,Customer,"Profile correction, uploads, status, reports",Own verified records only,Not started
+UI-BANK-002,Banking & Finance Network,Institution case workspace,3,Bank Manager,Explicitly shared application package,Application-specific consent and access,Not started
