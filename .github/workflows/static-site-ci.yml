@@ -1,0 +1,82 @@
+name: ALGORITHM Static Site CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    name: Preview smoke test (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18.x, 20.x, 22.x]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Check server and login module syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check scripts/dev-server.mjs
+          node --input-type=module <<'NODE'
+          import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+          import { tmpdir } from 'node:os';
+          import { join } from 'node:path';
+          import { spawnSync } from 'node:child_process';
+
+          const html = readFileSync('login/index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+          const moduleScript = scripts.find(([, attributes]) => /\btype=["']module["']/.test(attributes));
+          if (!moduleScript) throw new Error('Login module script was not found.');
+
+          const tempFile = join(tmpdir(), `algorithm-login-${process.pid}.mjs`);
+          writeFileSync(tempFile, moduleScript[2]);
+          const result = spawnSync(process.execPath, ['--check', tempFile], { encoding: 'utf8' });
+          rmSync(tempFile, { force: true });
+          if (result.status !== 0) {
+            process.stderr.write(result.stderr || 'Login module syntax check failed.\n');
+            process.exit(result.status ?? 1);
+          }
+          NODE
+
+      - name: Smoke test local preview routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          port=4173
+          PORT="$port" HOST=127.0.0.1 node scripts/dev-server.mjs >"$RUNNER_TEMP/algorithm-preview.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
+
+          ready=0
+          for attempt in {1..30}; do
+            if curl --silent --fail "http://127.0.0.1:${port}/" >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat "$RUNNER_TEMP/algorithm-preview.log"
+            exit 1
+          fi
+
+          curl --fail --silent --show-error --output "$RUNNER_TEMP/root.html" "http://127.0.0.1:${port}/"
+          curl --fail --silent --show-error --output "$RUNNER_TEMP/login.html" "http://127.0.0.1:${port}/login/"
+          grep -Fq 'ALGORITHM' "$RUNNER_TEMP/root.html"
+          grep -Fq 'Secure sign-in' "$RUNNER_TEMP/login.html"
+          status="$(curl --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:${port}/not-a-real-route")"
+          test "$status" = "404"

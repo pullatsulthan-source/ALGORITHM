@@ -1,4 +1,4 @@
-﻿Role,Tenant scope,Customer/profile,Sensitive finance/docs,Workflows,Admin/config,Status/constraint
+Role,Tenant scope,Customer/profile,Sensitive finance/docs,Workflows,Admin/config,Status/constraint
 Super Admin,Assigned tenants only unless break-glass approved,Read/write with support reason,"Just-in-time, audited, purpose-bound",Cross-tenant support under audited elevation,Platform configuration,Proposed; break-glass policy and owner unresolved
 Internal Admin,One assigned tenant,Read/write for operations,Need-to-know; sensitive fields separately granted,Assign/reassign/manage,Tenant staff and settings,Proposed; MFA and elevated action review
 Office Staff,One assigned tenant and department,Create/update intake; no silent merge/delete,Masked by default; request scoped access,Assigned work items,None,Proposed
