@@ -1,0 +1,24 @@
+# Test plan and current results
+
+**Status:** plan plus limited sign-in preview checks. No formal automated test framework exists in the repository.
+
+## Test layers
+
+- **Unit:** validation, deduplication suggestions, state transitions, permission predicates, deterministic formulas, rounding and version selection.
+- **Integration:** API to database/RLS; private object storage; queue retries/idempotency; audit emission; provider adapters with contract fixtures.
+- **Security:** unauthenticated/unauthorised cases; cross-tenant/customer/project denial; privilege escalation; CSRF/CORS/CSP; secret scanning; upload validation; signed-link expiry; rate limiting; audit immutability.
+- **Domain:** workflow happy paths and invalid transitions; consent withdrawal; correction/versioning; unknown scheme facts; prohibited benefit combinations; source expiry; actual versus projected values.
+- **AI/document:** synthetic files, OCR quality, extraction accuracy, unsupported claims, prompt injection, review edits, data leakage and redacted logs.
+- **Operational:** load and queue failure; backup restore; migration rollback strategy; monitoring/alert delivery; session revoke; incident response.
+- **UAT:** internal staff cases from intake through project preparation and closure using synthetic records only.
+
+## Release evidence format
+
+For every test record requirement ID, case ID, commit, environment, command/tool, input fixture, expected and actual result, pass/fail, defect link, tester and timestamp. Do not use production customer data as fixtures.
+
+## Executed evidence to date
+
+- Sign-in inline module syntax check: passed after local feature change.
+- `git diff --check`: passed.
+- Local preview `/` = 200, `/login/` = 200, unknown route = 404.
+- Production sign-in, email delivery, MFA, role access, schema mutations, backups and external integrations were not exercised.
