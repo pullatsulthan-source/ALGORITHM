@@ -74,7 +74,9 @@ jobs:
             exit 1
           fi
 
-          curl --fail --silent "http://127.0.0.1:${port}/" | grep -q 'ALGORITHM'
-          curl --fail --silent "http://127.0.0.1:${port}/login/" | grep -q 'Secure sign-in'
+          curl --fail --silent --show-error --output "$RUNNER_TEMP/root.html" "http://127.0.0.1:${port}/"
+          curl --fail --silent --show-error --output "$RUNNER_TEMP/login.html" "http://127.0.0.1:${port}/login/"
+          grep -Fq 'ALGORITHM' "$RUNNER_TEMP/root.html"
+          grep -Fq 'Secure sign-in' "$RUNNER_TEMP/login.html"
           status="$(curl --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:${port}/not-a-real-route")"
           test "$status" = "404"
