@@ -1,4 +1,4 @@
-﻿Screen ID,Module,Screen,Phase,Primary role,Data/action,Sensitive controls,Status
+Screen ID,Module,Screen,Phase,Primary role,Data/action,Sensitive controls,Status
 UI-PLAT-001,Platform Management,Secure operator sign-in,1,Staff,Request OTP; initial operator activation,Allow-list enforced server side; no public registration,Implemented; activation not confirmed
 UI-PLAT-002,Platform Management,Workspace home/dashboard,1,Internal Admin,"Assigned workload, overdue cases, summary metrics",Tenant/department-scoped aggregates,Not started
 UI-CORE-001,Central Customer Intelligence,Customer search and duplicate review,1,Office Staff,Search/create; resolve possible duplicate,Masked sensitive identifiers; no silent merge,Not started
