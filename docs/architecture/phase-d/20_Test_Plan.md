@@ -1,6 +1,6 @@
 # Test plan and current results
 
-**Status:** static preview checks and PostgreSQL migration smoke CI are configured. No business-domain test suite/API exists. The current review branch adds identity-table RLS policy checks; their CI result is pending.
+**Status:** static preview checks, PostgreSQL migration smoke CI, and synthetic identity-table RLS policy checks passed on PR #22. No business-domain test suite/API exists.
 
 ## Test layers
 
@@ -26,5 +26,6 @@ For every test record requirement ID, case ID, commit, environment, command/tool
 - `git diff --check`: passed.
 - Local preview `/` = 200, `/login/` = 200, unknown route = 404.
 - Latest inspected `main` commit has a successful Vercel status check. GitHub Actions returned no workflow run for that exact commit during this review.
-- Identity RLS CI test was added on the current review branch; not yet executed by GitHub Actions.
+- Database CI migration and identity-RLS job passed on [PR #22](https://github.com/pullatsulthan-source/ALGORITHM/actions/runs/50522599310) against ephemeral PostgreSQL 17.
+- Static-site syntax and route smoke checks passed on Node 18, 20, and 22 in [PR #22](https://github.com/pullatsulthan-source/ALGORITHM/actions/runs/50522599316).
 - Production sign-in, email delivery, MFA, role access, schema mutations, backups and external integrations were not exercised.

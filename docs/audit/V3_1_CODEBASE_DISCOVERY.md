@@ -115,7 +115,7 @@ This follow-up supersedes the earlier tree/configuration statements where they c
 - The connected Supabase account lists an `ALGORITHM-PRODUCTION` project in `ap-south-1`; project metadata reports PostgreSQL 17 and `ACTIVE_HEALTHY`.
 - Read-only database migration and table-list calls timed out. The project issues response said checks were unavailable while the project was hibernated. Therefore hosted schema, applied migrations, active RLS, and database health are **NOT_VERIFIED**; project metadata alone is not runtime proof.
 - The identity migrations enable RLS on `app_user`, `tenant`, and `tenant_membership`, and revoke client writes. The separate migration enforces one canonical workspace. This is not cross-tenant SaaS verification.
-- The documentation/database CI workflow is configured to apply migrations to ephemeral PostgreSQL. A synthetic identity-RLS test is being added on the current review branch; its CI result is pending. CI results do not establish what is deployed in Supabase production.
+- The documentation/database CI workflow applied the four migrations and passed the synthetic identity-RLS checks on ephemeral PostgreSQL 17 in [PR #22](https://github.com/pullatsulthan-source/ALGORITHM/actions/runs/50522599310). CI results do not establish what is deployed in Supabase production.
 - No Docker, psql, or Supabase CLI is installed in the local review environment, so the migrations could not be executed locally.
 
 ### Corrected conclusion
