@@ -98,6 +98,38 @@ This means no application framework or runtime can be reliably identified from t
 
 **V3.1 discovery result: BLOCKED for application-level audit by missing application source code.**
 
++## 9. Current repository recheck — 2026-12-10
+
+This follow-up supersedes the earlier tree/configuration statements where they conflict. The inspected `main` head is `df97155321f66f2d3da021496b844a0bbb6e710e` (2026-12-10, “Repair static-site CI checks (#21)”).
+
+### What is now present
+
+- Static landing and sign-in pages: `index.html`, `login/index.html`; a Node-only static preview server in `scripts/dev-server.mjs` and `package.json`. No business application/API backend was found.
+- Four Supabase SQL migration files under `supabase/migrations/`. They cover app-user, tenant, membership, one-workspace enforcement, operator authority, updated-at triggers, and membership-to-profile FK. They do not implement DB01–DB33 business tables.
+- GitHub workflows now exist for static-site preview CI, documentation/database CI, CodeQL, automation and repository maintenance. This supersedes the earlier statement that no workflow was present.
+- Phase D architecture, API, UI, test, operations and column-level database design documents were added after the initial discovery snapshot.
+- Repository latest commit status returned a successful Vercel check. The GitHub Actions workflow-run lookup returned no run for that exact commit during this recheck.
+
+### Runtime and database evidence
+
+- The connected Supabase account lists an `ALGORITHM-PRODUCTION` project in `ap-south-1`; project metadata reports PostgreSQL 17 and `ACTIVE_HEALTHY`.
+- Read-only database migration and table-list calls timed out. The project issues response said checks were unavailable while the project was hibernated. Therefore hosted schema, applied migrations, active RLS, and database health are **NOT_VERIFIED**; project metadata alone is not runtime proof.
+- The identity migrations enable RLS on `app_user`, `tenant`, and `tenant_membership`, and revoke client writes. The separate migration enforces one canonical workspace. This is not cross-tenant SaaS verification.
+- The documentation/database CI workflow is configured to apply migrations to ephemeral PostgreSQL. A synthetic identity-RLS test is being added on the current review branch; its CI result is pending. CI results do not establish what is deployed in Supabase production.
+- No Docker, psql, or Supabase CLI is installed in the local review environment, so the migrations could not be executed locally.
+
+### Corrected conclusion
+
+The repository is not only a documentation archive: it also has a static sign-in surface, CI configuration, and identity/membership migration drafts. It still does not contain a business-domain application/backend, and there is no evidence in this recheck that DB01–DB33 business schema, domain APIs, external integrations, or the full lifecycle product are deployed. The previous status and audit statements are historical snapshots; use the current `STATUS.md` and Phase D evidence gates for present claims.
+
+### Remaining external dependencies
+
+1. Identify/provide the authoritative business application source and original V1.2–V2.9 workbooks/registers.
+2. Recover the candidate list behind the 348 user-reference columns; without it, semantic FK review cannot be completed.
+3. Reconcile the 41-vs-40 lender and 22-vs-23 workflow counts against their source artifacts.
+4. Restore/enable read access to the Supabase database or provide an isolated staging project; then inspect applied migrations, execute RLS tests, and verify backup/restore.
+5. Obtain approved lender/scheme source datasets and reviewer/freshness requirements before validating current policy records.
+
 The GitHub repository currently serves as an ALGORITHM documentation repository. Do not describe the application as implemented, tested, deployed or production-ready based on this repository snapshot.
 
 

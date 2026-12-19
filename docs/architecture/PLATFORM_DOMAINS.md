@@ -1,6 +1,6 @@
-# Product Domain Tree — Working Proposal
+# Product Domain Tree — Current 17-Module Baseline
 
-The following 17 domains are a working consolidation proposal. The previously observed 16-versus-17 domain discrepancy remains open and must be formally resolved before final product taxonomy approval.
+The owner-supplied consolidated ALGORITHM Master Plan specifies the 17 modules below. Use this 17-module tree as the current product taxonomy. Earlier repository artifacts mention 16 modules; the provenance of that legacy count is still unverified, but it does not change the current baseline. Do not silently omit a module or renumber DB01–DB33.
 
 1. Customer & Data Intelligence
 2. AI Intelligence Engine
@@ -20,4 +20,4 @@ The following 17 domains are a working consolidation proposal. The previously ob
 16. Accounts & Revenue
 17. Platform Management
 
-These are business/product domains, not necessarily separate deployable applications, databases or microservices. Define bounded contexts from data ownership, security boundaries, workflow cohesion and scaling needs.
+These are business/product domains, not necessarily separate deployable applications, databases or microservices. Define bounded contexts from data ownership, security boundaries, workflow cohesion and scaling needs. The taxonomy is documented; it is not evidence that any module has been implemented.

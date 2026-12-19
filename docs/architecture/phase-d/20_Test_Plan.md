@@ -1,6 +1,6 @@
 # Test plan and current results
 
-**Status:** plan plus limited sign-in preview checks. No formal automated test framework exists in the repository.
+**Status:** static preview checks and PostgreSQL migration smoke CI are configured. No business-domain test suite/API exists. The current review branch adds identity-table RLS policy checks; their CI result is pending.
 
 ## Test layers
 
@@ -12,6 +12,10 @@
 - **Operational:** load and queue failure; backup restore; migration rollback strategy; monitoring/alert delivery; session revoke; incident response.
 - **UAT:** internal staff cases from intake through project preparation and closure using synthetic records only.
 
+## Current identity/RLS CI scope
+
+The database workflow applies the ordered migration files to an ephemeral PostgreSQL service and runs `supabase/tests/identity_rls.sql` on the current review branch. The policy test uses synthetic identities and checks self-profile access, active-member workspace visibility, revoked/non-member denial, client write grants, operator-table denial, and the one-workspace constraint. CI's `auth.uid()` stub reads a test-only claim setting; this does not test Supabase JWT verification. Because the current migration enforces one canonical workspace, these checks do not establish cross-tenant isolation. Multi-tenant SaaS isolation remains a separate design/release gate.
+
 ## Release evidence format
 
 For every test record requirement ID, case ID, commit, environment, command/tool, input fixture, expected and actual result, pass/fail, defect link, tester and timestamp. Do not use production customer data as fixtures.
@@ -21,4 +25,6 @@ For every test record requirement ID, case ID, commit, environment, command/tool
 - Sign-in inline module syntax check: passed after local feature change.
 - `git diff --check`: passed.
 - Local preview `/` = 200, `/login/` = 200, unknown route = 404.
+- Latest inspected `main` commit has a successful Vercel status check. GitHub Actions returned no workflow run for that exact commit during this review.
+- Identity RLS CI test was added on the current review branch; not yet executed by GitHub Actions.
 - Production sign-in, email delivery, MFA, role access, schema mutations, backups and external integrations were not exercised.

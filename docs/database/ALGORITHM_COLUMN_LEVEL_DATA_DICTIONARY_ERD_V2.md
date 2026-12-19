@@ -543,7 +543,7 @@ The following are logical table families already assigned in DB01–DB33. Their 
 | DB11–DB15 | lender_policy, lender_policy_version, policy_rule, policy_review, sanction_authority, authority_limit_version, scheme_master, scheme_guideline_version, scheme_requirement, scheme_application_mapping, lender_scheme_mapping |
 | DB16 | service_case, service_engagement, service_deliverable |
 | DB19 | bank_followup, bank_interaction, bank_query |
-| DB20 | registration_master, registration_case, compliance_obligation, compliance_event — blocked by ownership decision |
+| DB20 | registration_master (versioned requirement catalogue), registration_case, typed registration_case_subject links, compliance_obligation, compliance_event — logical subject model proposed; owner approval required before DDL |
 | DB21 | implementation_plan, implementation_milestone, vendor_master |
 | DB22–DB24 | communication_template, communication_message, delivery_event, partner_master, partner_agreement, referral, commission_rule_version, commission_accrual, commission_settlement |
 | DB26–DB28 | vendor_marketplace_profile, marketplace_listing, listing_event, support_case, service_history, support_outcome, analytics_metric_definition, reporting_snapshot |
@@ -580,8 +580,8 @@ The following are logical table families already assigned in DB01–DB33. Their 
 
 | Blocker | Why it matters | Safe interim treatment |
 |---|---|---|
-| DB16/DB17 product taxonomy discrepancy | Product navigation taxonomy may not equal DB ownership catalogue. | Preserve DB01–DB33 and record mapping separately. |
-| DB20 registration FK ownership | Registration may attach to customer, business, project or multiple subjects. | Do not finalize registration FKs; design a reviewed typed-subject model. |
+| Historical 16-module reference | Current owner-supplied product tree specifies 17; older source provenance remains unavailable. | Use 17 modules as the current product taxonomy; keep DB01–DB33 numbering independent and unchanged. |
+| DB20 registration FK ownership | Cases may concern customers, businesses, projects, or several related subjects. | Proposed `registration_case_subject` relation uses explicit nullable subject FKs plus an exactly-one-subject check per link and tenant-composite FKs. Obtain domain-owner approval before DDL. |
 | DB21 vendor ↔ DB25 finance reconciliation | Vendor payables and historical balances need a single source of truth. | No parallel vendor/ledger masters; map legacy records first. |
 | Identity resolution / merge policy | Wrong merges can corrupt customer history and consent. | No automatic destructive merge; queue human review. |
 | Auth provider / membership / role matrix | Determines identity claims and tenant permissions. | Keep auth integration and production RLS migrations blocked. |

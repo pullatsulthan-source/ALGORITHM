@@ -1,5 +1,7 @@
 # ALGORITHM Delivery Roadmap
 
+**Status reviewed:** 2026-12-10. This is a planning sequence, not evidence of completed application features. Current evidence-based progress is tracked in [STATUS.md](../../STATUS.md) and the detailed [Phase D evidence-gated roadmap](../architecture/phase-d/19_Phase_Roadmap.md).
+
 ## Stage 0 — Source recovery and verification
 - Identify the authoritative application source repository/archive.
 - Recover original source workbooks (not temporary Excel lock files).
