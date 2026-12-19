@@ -42,5 +42,6 @@ This repository is the intended source of truth for ALGORITHM product documentat
 - [Requirements register](docs/requirements/REQUIREMENTS_REGISTER.md)
 - [Decision log](docs/decisions/DECISION_LOG.md)
 - [Contribution workflow](docs/contributing/WORKFLOW.md)
+- [Phase D product, data, API, UI, test and operations baseline](docs/architecture/phase-d/README.md)
 
 See [STATUS.md](STATUS.md) for verified state and unresolved gaps.

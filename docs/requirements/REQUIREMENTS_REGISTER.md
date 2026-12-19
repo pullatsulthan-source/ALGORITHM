@@ -1,18 +1,26 @@
-# Requirements Register — Initial Seeds
+# ALGORITHM Requirements Register — Traceability Baseline
 
-| ID | Requirement | Priority | Status |
-|---|---|---|---|
-| ALG-CORE-001 | One canonical customer profile may link multiple businesses | P0 | DOCUMENTED |
-| ALG-CORE-002 | One business may link multiple projects and applications | P0 | DOCUMENTED |
-| ALG-DATA-001 | Preserve source data, provenance, versions and audit history | P0 | DOCUMENTED |
-| ALG-SEC-001 | Enforce tenant isolation server-side | P0 | PROPOSED / NOT VERIFIED |
-| ALG-SEC-002 | Apply resource and document-category authorization | P0 | PROPOSED |
-| ALG-PRIV-001 | Capture purpose-specific consent and withdrawal | P0 | PROPOSED |
-| ALG-INTEL-001 | Separate lead quality from credit readiness | P1 | DOCUMENTED |
-| ALG-INTEL-002 | Separate scheme match, lender match and application readiness | P1 | DOCUMENTED |
-| ALG-POL-001 | Version lender policy rules with evidence and effective dates | P0 | DOCUMENTED |
-| ALG-OPS-001 | Track multiple lender submissions per application | P1 | DOCUMENTED |
-| ALG-FIN-001 | Maintain one canonical finance ledger | P0 | DOCUMENTED |
-| ALG-AI-001 | Keep material decisions explainable and human-reviewed | P0 | DOCUMENTED |
+**Status:** Initial high-priority traceability baseline; not an exhaustive transcription of historical source material.
+**Evidence rule:** `DOCUMENTED` means the requirement is in an architecture artifact. It does not mean code exists or acceptance tests passed.
 
-This is an initial traceability seed, not an exhaustive extraction of all prior requirements. Add source references, acceptance criteria, test cases, owner and release target before implementation.
+| ID | Requirement | Priority | Source | Acceptance criteria | Target stage | Owner role | Status |
+|---|---|---:|---|---|---|---|---|
+| ALG-CORE-001 | One canonical customer profile may link multiple businesses | P0 | Master Plan; Phase D M01; DB01 | Create or resolve one stable customer ID; support multiple dated business links; flag duplicate candidates for human review; no silent merge. | 1B | Product + Customer Operations | DOCUMENTED |
+| ALG-CORE-002 | A business may link multiple projects and applications; each application may have multiple lender submissions | P0 | Phase D workflow/database blueprint; DB02/DB04/DB17 | Preserve customer → business → project → application → lender submission links; each submission has its own lender, status, document pack, queries and decision history. | 1B | Product + Finance Operations | DOCUMENTED |
+| ALG-DATA-001 | Preserve source data, provenance, versions and audit history | P0 | README principles; DB07/DB29; Phase D architecture | Every derived financial/policy/recommendation value identifies source, retrieval/effective dates, version, actor/model and review state; corrections preserve prior values and actor/time. | 1A | Data Governance | DOCUMENTED |
+| ALG-SEC-001 | Enforce workspace/tenant isolation server-side | P0 | Security Governance; DB32; identity migrations | Resolve access from verified identity and active membership; deny unauthorized reads/writes/search/export/download/background jobs. Cross-tenant tests are required before any multi-tenant launch. Current draft enforces one workspace only. | 1A | Security + Platform Engineering | PROPOSED / NOT VERIFIED |
+| ALG-SEC-002 | Apply resource and document-category authorization | P0 | Security Governance; Phase D roles matrix | Customer, staff and partner actors can access only permitted fields/resources and assigned work; revoked or expired shares fail; every sensitive view/download is logged. | 1A | Security + Platform Engineering | PROPOSED |
+| ALG-PRIV-001 | Capture purpose-specific consent and withdrawal | P0 | Security Governance; DB33; Phase D privacy model | Record purpose, notice version, channel, capture time and actor; withdrawal blocks future processing/sharing for that purpose; preserve consent history and affected-workflow audit. | 1A | Privacy + Product | PROPOSED |
+| ALG-INTEL-001 | Separate lead quality from credit readiness | P1 | README principles; DB01/DB05/DB06 | Store distinct assessments, inputs, dates, explanations and states; changing one does not overwrite or imply the other. | 3 | Product + Finance Operations | DOCUMENTED |
+| ALG-INTEL-002 | Separate scheme match, lender match and application readiness | P1 | README principles; Phase D workflow and scheme specs | Store independent versioned results; missing evidence is UNKNOWN/REVIEW; no result implies approval or sanction. | 3 | Product + Finance Operations | DOCUMENTED |
+| ALG-POL-001 | Version lender/scheme policy rules with evidence and effective dates | P0 | README; DB11–DB15/DB29; Phase D scheme spec | Every active rule has an authoritative source, retrieval/effective dates, reviewer, version and test cases; expired/unreviewed rules cannot be used as current. | 3 | Policy Data Reviewer | DOCUMENTED |
+| ALG-OPS-001 | Track multiple lender submissions per application | P1 | Phase D workflow/database blueprint; DB17/DB19 | One application can have multiple submissions; each lender submission has independent state, external reference, communications, queries, document versions and outcome. | 1B | Finance Operations | DOCUMENTED |
+| ALG-FIN-001 | Maintain one canonical finance ledger | P0 | DB25 catalogue; ADR-0002 | All posted financial events map to one chart/journal/line ledger; each posted journal balances by currency; corrections use reversal/adjustment; legacy balances reconcile before cutover. | 1E | Finance + Accounting | DOCUMENTED |
+| ALG-AI-001 | Keep material decisions explainable and human-reviewed | P0 | README; Phase D AI governance; DB30 | AI outputs show input sources, model/prompt version, confidence and review status; reviewer corrections persist; AI cannot sanction, activate policy, or finalize compliance outcomes. | 3 | Product + AI Governance | DOCUMENTED |
+
+## Open traceability inputs
+
+1. Recover V1.2–V2.9 source packs and original workbooks. The repository bootstrap archive contains documentation only; lender and workflow count discrepancies cannot be resolved from it.
+2. Import the inventory of 348 candidate user-reference columns and record semantic role (owner, actor, assignee, reviewer, creator, external identity), canonical FK, tenant scope and migration disposition for each.
+3. Add story/test-case IDs, committed test evidence, defect links, and named accountable owners after source recovery and project staffing.
+4. Record statutory/legal review evidence for data retention, consent, privacy requests, registration/compliance rules, finance/tax, and marketplace transactions before launch.

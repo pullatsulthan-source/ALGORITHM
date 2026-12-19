@@ -11,12 +11,14 @@ on:
     paths:
       - "docs/**"
       - "supabase/migrations/**"
+      - "supabase/tests/**"
       - ".github/workflows/**"
   pull_request:
     branches: [main]
     paths:
       - "docs/**"
       - "supabase/migrations/**"
+      - "supabase/tests/**"
       - ".github/workflows/**"
   workflow_dispatch:
 
@@ -96,7 +98,7 @@ jobs:
     needs: documentation-integrity
     services:
       postgres:
-        image: postgres:16
+        image: postgres:17
         env:
           POSTGRES_USER: algorithm_ci
           POSTGRES_PASSWORD: algorithm_ci_only
@@ -136,9 +138,13 @@ jobs:
             CREATE ROLE authenticated NOLOGIN;
           EXCEPTION WHEN duplicate_object THEN NULL; END $ci$;
           CREATE SCHEMA IF NOT EXISTS auth;
+          GRANT USAGE ON SCHEMA auth TO anon, authenticated;
           CREATE TABLE IF NOT EXISTS auth.users (id uuid PRIMARY KEY);
           CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid
-            LANGUAGE sql STABLE AS $ci$ SELECT NULL::uuid $ci$;
+            LANGUAGE sql STABLE AS $ci$
+              SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid
+            $ci$;
+          GRANT EXECUTE ON FUNCTION auth.uid() TO anon, authenticated;
           SQL
 
           previous=""
@@ -157,4 +163,6 @@ jobs:
 
           psql "host=127.0.0.1 port=5432 dbname=algorithm_ci user=algorithm_ci sslmode=disable" \
             -v ON_ERROR_STOP=1 -c "SELECT current_database(), current_setting('server_version');"
-          echo "All SQL migrations applied successfully to ephemeral CI PostgreSQL."
+          psql "host=127.0.0.1 port=5432 dbname=algorithm_ci user=algorithm_ci sslmode=disable" \
+            -v ON_ERROR_STOP=1 -f supabase/tests/identity_rls.sql
+          echo "All SQL migrations and identity RLS checks passed on ephemeral CI PostgreSQL."

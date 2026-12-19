@@ -142,12 +142,12 @@ Each result stores input snapshot/reference, rule/model version, result, explana
 
 | Decision | Current position | Required resolution |
 |---|---|---|
-| DB16 / DB17 product-domain discrepancy | Existing catalogue assigns DB16 Consultancy & Service and DB17 Application Management; a separate 16/17 product taxonomy discrepancy was noted. | Confirm whether product taxonomy is separate from database-domain numbering; do not renumber DB01–DB33. |
-| `registration_master` FK ownership | Unresolved in existing blueprint. | Decide whether registration is owned by customer, business, project or a polymorphic subject/link model; document cardinality and tenant integrity. |
+| Legacy 16-module reference | Owner-supplied consolidated Master Plan and current product tree specify 17 modules. | Use 17 as current product taxonomy; preserve the old count as historical source-reconciliation only. Do not renumber DB01–DB33. |
+| `registration_master` FK ownership | Proposed model: `registration_master` is the versioned requirement catalogue; a registration case links to one or more typed customer/business/project subjects. | Domain owner must approve cardinality and explicit same-tenant FKs before DDL; do not use unchecked polymorphic IDs. |
 | Vendor and finance-ledger reconciliation | Unresolved. | Map existing vendor/payment/commission records to DB21 canonical vendor and DB25 single ledger before migration. |
 | Identity resolution | No globally unique phone/email assumption. | Approve matching signals, duplicate review and merge authorization policy. |
 | Authentication provider and tenant model | Requires runtime confirmation. | Confirm identity provider, tenant creation/membership lifecycle and authorization matrix. |
-| PostgreSQL deployment target | PostgreSQL 16 is used only by the proposed CI smoke-test service. | Confirm actual managed DB/provider, version, extensions, backup and recovery requirements. |
+| PostgreSQL deployment target | Supabase project metadata reports PostgreSQL 17; database inspection timed out. CI is aligned to PostgreSQL 17 for migration/RLS smoke tests. | Verify the live schema, applied migrations, extensions, backup and recovery requirements when DB access is available. |
 
 ## 8. Approval gates and next implementation sequence
 

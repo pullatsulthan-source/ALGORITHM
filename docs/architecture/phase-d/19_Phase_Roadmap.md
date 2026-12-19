@@ -2,6 +2,21 @@
 
 **Status:** proposed order; no dates or effort claims are made because team capacity and product decisions are unknown.
 
+## Evidence snapshot — 2026-12-10
+
+| Stage | Status | Evidence / remaining exit work |
+|---|---|---|
+| 0 — Source recovery and verification | PARTIAL | Repository documentation, static pages, and four identity migrations are present. Original V1.2–V2.9 workbooks and any separate business application source are not in this checkout. |
+| 1A — Secure internal foundation | PARTIAL / NOT VERIFIED LIVE | Identity/workspace/membership SQL drafts and static sign-in exist. Database queries timed out; staging restore and live RLS behavior are unverified. Current review branch adds synthetic identity-RLS CI checks. |
+| 1B — Work operations | NOT STARTED | Product/workflow baseline is documented; no business case engine or domain UI/API is present. |
+| 1C — Deterministic finance and project preparation | NOT STARTED | Formula/data dictionary proposals exist; original workbook formulas and domain calculation behavior need source recovery and owner approval. |
+| 1D — Sourced intelligence and application preparation | NOT STARTED | Schema and workflow proposals exist; primary-source dataset, reviewer approvals, and application services are not verified. |
+| 1E — Services, partners and accounting | NOT STARTED | Logical data model only; fee policy and legacy ledger/vendor reconciliation remain open. |
+| 2 — Portals and payments | DEFERRED | Requires approved legal, contract, privacy, and operations controls. |
+| 3 — Integrations and network | DEFERRED | Requires signed provider access, credentials in a secret store, test environments, and end-to-end evidence. |
+
+This snapshot distinguishes documentation from implementation. The CI smoke checks run against ephemeral PostgreSQL and do not prove the hosted production database has these migrations applied.
+
 ## Gate 0 — close discovery and owner decisions
 
 Recover V1.2–V2.9 packs and prior registers; review VBA source statically; map workbook fields; approve canonical customer/business/project model, fees, workflows, data classification, retention and legal review owners. Convert decisions to traceable acceptance criteria.
